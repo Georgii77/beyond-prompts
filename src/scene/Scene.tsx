@@ -46,6 +46,9 @@ export default function Scene({ stage }: { stage: number }) {
         <color attach="background" args={['#05070f']} />
         <fog attach="fog" args={['#05070f', 13, 26]} />
         <Stars radius={60} depth={40} count={2500} factor={3.2} saturation={0} fade speed={0.5} />
+        <ambientLight intensity={0.7} color="#8fb8ff" />
+        <pointLight position={[2, 4, 7]} intensity={18} color="#c4b5fd" distance={20} />
+        <pointLight position={[-5, -3, 5]} intensity={12} color="#38bdf8" distance={18} />
         <CameraRig />
         <Fit>
           <NetworkGraph stage={stage} />

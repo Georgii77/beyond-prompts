@@ -31,6 +31,8 @@ function NodeView({ id, stage, states }: { id: string; stage: number; states: St
   const def = NODES[id]
   const sn = STAGE_GRAPHS[stage].nodes[id]
   const group = useRef<THREE.Group>(null)
+  const shell = useRef<THREE.Mesh>(null)
+  const orbit = useRef<THREE.Group>(null)
   const ring = useRef<THREE.Mesh>(null)
   const ringMat = useRef<THREE.MeshBasicMaterial>(null)
   const label = useRef<HTMLDivElement>(null)
@@ -51,6 +53,14 @@ function NodeView({ id, stage, states }: { id: string; stage: number; states: St
     if (!g) return
     g.position.set(st.pos.x, st.pos.y + Math.sin(t * 0.9 + phase) * 0.06, st.pos.z)
     g.scale.setScalar(Math.max(0.0001, st.scale))
+    if (shell.current) {
+      shell.current.rotation.x = t * 0.16 + phase
+      shell.current.rotation.y = t * 0.24 + phase * 0.5
+    }
+    if (orbit.current) {
+      orbit.current.rotation.z = t * 0.55 + phase
+      orbit.current.rotation.x = Math.sin(t * 0.35 + phase) * 0.45
+    }
 
     ringAmt.current = THREE.MathUtils.damp(ringAmt.current, sn?.ring ? 1 : 0, 3, dt)
     if (ring.current && ringMat.current) {
@@ -67,9 +77,56 @@ function NodeView({ id, stage, states }: { id: string; stage: number; states: St
   return (
     <group ref={group}>
       <mesh>
-        <sphereGeometry args={[0.28, 32, 32]} />
-        <meshBasicMaterial color={def.color} />
+        <sphereGeometry args={[0.25, 32, 32]} />
+        <meshStandardMaterial
+          color={def.color}
+          emissive={def.color}
+          emissiveIntensity={1.5}
+          roughness={0.2}
+          metalness={0.35}
+        />
       </mesh>
+      <mesh scale={0.45}>
+        <sphereGeometry args={[0.25, 20, 20]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
+      </mesh>
+      <mesh ref={shell}>
+        <icosahedronGeometry args={[0.38, 1]} />
+        <meshBasicMaterial
+          color={def.color}
+          wireframe
+          transparent
+          opacity={0.28}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh rotation={[1.15, 0.25, phase]}>
+        <torusGeometry args={[0.39, 0.008, 6, 48]} />
+        <meshBasicMaterial
+          color={def.color}
+          transparent
+          opacity={0.42}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <group ref={orbit}>
+        <mesh position={[0.45, 0, 0]}>
+          <sphereGeometry args={[0.045, 10, 10]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        <mesh rotation={[0, 0, Math.PI / 2]}>
+          <torusGeometry args={[0.45, 0.004, 4, 48]} />
+          <meshBasicMaterial
+            color={def.color}
+            transparent
+            opacity={0.18}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+      </group>
       <sprite scale={[1.5, 1.5, 1]}>
         <spriteMaterial
           map={getGlowTexture()}

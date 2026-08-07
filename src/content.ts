@@ -12,101 +12,101 @@ export const STAGES: Stage[] = [
     eyebrow: 'An interactive guide',
     title: 'Beyond Prompts',
     tagline:
-      'From one-shot prompts to a coordinated team of AI agents — what actually changes at each step, and why it matters for your work.',
+      'See how AI evolves from answering a question to coordinating real work.',
     body:
-      'Four stages. Each one adds a new capability, and each capability unlocks a new class of work. Use the arrows, your keyboard, or swipe to move through them.',
+      'Explore four practical architectures — prompts, chains, agents, and multi-agent teams. Each stage explains what changes, what it unlocks, and where a human stays in control.',
   },
   {
     eyebrow: 'Stage 1 · Ask',
     title: 'The Prompt',
-    tagline: 'You ask. The model answers. That is the whole loop.',
+    tagline: 'One request in. One response out.',
     body:
-      'A prompt is a single round-trip: your words go in, generated text comes out. It is fast and surprisingly capable — but the model has no memory of past requests, no access to your systems, and no ability to act. When the answer comes back, it is done. If something is wrong, you fix it and ask again. You are the process.',
+      'Prompting is ideal for focused thinking: summarize, draft, compare, or explain. The model responds using only the context you provide. It cannot inspect your systems or continue the job on its own — you still supply the information, verify the answer, and take every action.',
     example: {
       role: 'Support rep',
-      text: '"Summarize our refund policy in plain English for a frustrated customer." One question, one useful answer — but the rep still finds the policy, checks it, and sends the reply.',
+      text: '“Explain our refund policy clearly and empathetically.” The model drafts the message; the representative still finds the policy, checks the facts, and sends the reply.',
     },
     tech: {
       label: 'Under the hood',
       items: [
-        'Stateless inference: every request stands alone — "memory" is just the context you resend each time',
-        'The model only generates tokens. It cannot call APIs, browse, or execute anything',
-        'Quality levers: clear instructions, worked examples (few-shot), and what context you paste in',
+        'Each request is stateless; apparent “memory” is context sent with the request',
+        'The model generates an answer but does not execute tools or change external systems',
+        'Clear instructions, relevant context, and examples are the main quality controls',
       ],
     },
   },
   {
     eyebrow: 'Stage 2 · Automate',
     title: 'The Chain',
-    tagline: 'Wire prompts together and a one-off answer becomes a repeatable process.',
+    tagline: 'Connect reliable steps into a repeatable workflow.',
     body:
-      'In a chain, one prompt\u2019s output becomes the next one\u2019s input: draft, then critique, then rewrite, then format. The steps are fixed and predictable — perfect for work you do the same way every week. But the path is rigid. A chain cannot decide it needs a step you did not build, and when reality does not match the plan, it breaks.',
+      'A chain passes one model output into the next step: extract, draft, review, then format. The path is designed in advance, making it predictable, testable, and useful for recurring work. Its limitation is rigidity: when the input falls outside the expected path, the workflow needs a human or an explicit fallback.',
     example: {
       role: 'Marketer',
-      text: 'A weekly newsletter pipeline: pull product updates → draft the email → critique it against brand voice → rewrite → output ready-to-send HTML. Reliable, as long as nothing unexpected happens.',
+      text: 'Product updates → first draft → brand review → final HTML. A weekly newsletter becomes a consistent process instead of four separate manual prompts.',
     },
     tech: {
       label: 'Under the hood',
       items: [
-        'Deterministic control flow written by a human — the LLM fills in the steps, it does not choose them',
-        'Structured output (JSON schemas) keeps each step machine-readable for the next one',
-        'Cheap, fast, and easy to test — but brittle when inputs drift from what the chain expects',
+        'A human defines the control flow; the model completes individual steps',
+        'Structured outputs such as JSON keep handoffs machine-readable',
+        'Chains are fast and testable, but require explicit validation and fallback paths',
       ],
     },
   },
   {
     eyebrow: 'Stage 3 · Delegate',
     title: 'The Agent',
-    tagline: 'Stop giving instructions. Start giving goals.',
+    tagline: 'Give the system a goal — not every step.',
     body:
-      'An agent runs a loop: look at the goal, plan a step, use a tool, observe what happened, decide what to do next — until the job is done. Tools are the difference: web search, code execution, files, your internal APIs. The model is no longer describing work, it is doing it. And the path is not fixed anymore; the agent chooses it at runtime.',
+      'An agent plans, uses a tool, evaluates the result, and chooses its next action. Search, code execution, files, and business APIs turn the model from an answer engine into a bounded operator. The workflow adapts at runtime, while permissions, limits, and approval gates keep it accountable.',
     example: {
       role: 'Analyst',
-      text: '"Find out why churn spiked last quarter." The agent queries the warehouse, notices a data gap, works around it, runs the numbers, and drafts a report with charts — checking in with you when a judgment call matters.',
+      text: '“Explain last quarter’s churn increase.” The agent queries approved data, checks anomalies, runs the analysis, and drafts a cited report — escalating decisions that require judgment.',
     },
     tech: {
       label: 'Under the hood',
       items: [
-        'Reason–act loop (ReAct-style): plan → tool call → observe → repeat, with an explicit stopping condition',
-        'Tool use via function calling: the model emits structured calls that your runtime executes',
-        'Memory is engineered, not innate: scratchpads, vector stores, summaries of previous runs',
-        'Guardrails matter: bounded iterations, permissioned tools, human sign-off on risky actions',
+        'A reason–act loop cycles through planning, tool use, observation, and evaluation',
+        'Function calling translates model decisions into structured, executable requests',
+        'Memory is engineered through state, retrieval, and summaries — it is not innate',
+        'Production agents need scoped permissions, iteration limits, traces, and approvals',
       ],
     },
   },
   {
     eyebrow: 'Stage 4 · Orchestrate',
     title: 'The Team',
-    tagline: 'One agent hits a ceiling. A coordinated team of specialists does not.',
+    tagline: 'Decompose complex work across focused specialists.',
     body:
-      'Big tasks decompose. An orchestrator breaks a goal into parts and hands each one to a specialist agent — a researcher, an analyst, a writer — each with its own tools and its own focused context. They work in parallel, hand results back, and a human approves the final output. This is how agentic systems scale past what any single context window can hold.',
+      'An orchestrator breaks a larger objective into focused assignments for research, analysis, writing, or review. Specialists can work in parallel with only the tools and context they need. Their results return to one coordination layer for validation, synthesis, and human approval.',
     example: {
       role: 'Launch team',
-      text: 'One brief — "prepare the product launch" — becomes parallel workstreams: market research, announcement copy, and a compliance check, merged into a launch pack that a human signs off on.',
+      text: '“Prepare the product launch” becomes parallel research, messaging, and compliance workstreams — merged into one traceable launch pack for final approval.',
     },
     tech: {
       label: 'Under the hood',
       items: [
-        'Orchestrator–worker pattern: task decomposition, delegation, and synthesis of results',
-        'Each specialist gets a narrow system prompt, scoped tools, and its own context budget',
-        'Coordination through handoffs and shared state — failures stay isolated and retryable',
-        'Production concerns: tracing, cost ceilings, evals, and human-in-the-loop approval gates',
+        'The orchestrator owns decomposition, delegation, progress, and final synthesis',
+        'Each specialist receives a narrow role, scoped tools, and a separate context budget',
+        'Typed handoffs and shared state make failures visible, isolated, and retryable',
+        'Tracing, evaluations, budgets, and approval gates make orchestration production-ready',
       ],
     },
   },
   {
     eyebrow: 'Where this goes',
     title: 'The Full Picture',
-    tagline: 'Prompts answer questions. Agents do work. Teams of agents run processes.',
+    tagline: 'Prompts assist. Agents act. Orchestration scales.',
     body:
-      'The progression is the point: each stage trades a little control for a lot of leverage. You do not need to start with a fleet of agents — start where you are, automate one repeatable chain, give it a tool, add a loop. The people who learn this ladder now are the ones who will run on it later.',
+      'The right architecture is the simplest one that reliably solves the task. Begin with a strong prompt, turn repeated steps into a chain, add tools only when action is required, and introduce multiple agents only when specialization or parallel work creates measurable value.',
     tech: {
       label: 'Start Monday',
       items: [
-        'Pick one recurring task and write it down as a chain of 3–4 prompts',
-        'Add one tool the model can call: search, a database query, a single API',
-        'Add a loop and a stopping condition — congratulations, you built an agent',
-        'Only then add more agents. Orchestration is the last step, not the first',
+        'Choose one recurring, low-risk task with a clear definition of success',
+        'Map its steps, inputs, outputs, exceptions, and required approvals',
+        'Add one permissioned tool, an evaluation loop, and a stopping condition',
+        'Scale to multiple agents only when the single-agent design becomes the bottleneck',
       ],
     },
   },

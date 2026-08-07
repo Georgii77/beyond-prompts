@@ -81,17 +81,6 @@ export default function App() {
               Start the journey →
             </button>
           )}
-          {isLast && (
-            <a
-              className="cta"
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Let&apos;s talk on LinkedIn →
-            </a>
-          )}
-
           <div className="stepnav">
             <button className="navbtn" onClick={prev} disabled={isFirst} aria-label="Previous">
               ←
@@ -112,6 +101,26 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <footer className="contact-bar">
+        <span className="contact-copy">
+          <strong>Built by Georgy Khoder</strong>
+          <span>Open to opportunities in AI &amp; software engineering</span>
+        </span>
+        <a
+          className="linkedin-cta"
+          href="https://www.linkedin.com/in/georgy-khoder/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Connect with Georgy Khoder on LinkedIn"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.1 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.3 9.2h3.6V21H3.3V9.2Zm5.8 0h3.4v1.6h.1c.5-.9 1.7-2 3.5-2 3.8 0 4.5 2.5 4.5 5.7V21H17v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.1V9.2Z" />
+          </svg>
+          Connect on LinkedIn
+          <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
     </div>
   )
 }
